@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<title>História de Guilherme e Ana</title>
+<style>
+    body {
+        background: #e9d4ff;
+        font-family: 'Georgia', serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 40px 0;
+        color: #4a2b63;
+    }
+
+    /* CONTAINER PRINCIPAL */
+    #book-container {
+        position: relative;
+        width: 600px;
+        height: 420px;
+        perspective: 2000px;
+        margin-bottom: 40px;
+    }
+
+    /* CAPA */
+    .cover {
+        width: 100%;
+        height: 100%;
+        background: #6a2f8d;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        border-radius: 8px;
+        position: absolute;
+        top: 0;
+        left: 0;
+        backface-visibility: hidden;
+    }
+
+    /* LIVRO */
+    #book {
+        width: 600px;
+        height: 420px;
+        background: #fff9ff;
+        border-radius: 8px;
+        position: relative;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+        overflow: hidden;
+        transform-style: preserve-3d;
+        padding: 40px 60px;
+        box-sizing: border-box;
+    }
+
+    /* LINHAS DO LIVRO */
+    #book::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 40px;
+        width: calc(100% - 80px);
+        height: 100%;
+        background-image: repeating-linear-gradient(
+            to bottom,
+            #e5cfff 0px,
+            #e5cfff 1px,
+            transparent 1px,
+            transparent 28px
+        );
+        pointer-events: none;
+        opacity: 0.6;
+    }
+
+    /* TEXTO DIGITADO */
+    #text {
+        font-size: 18px;
+        line-height: 28px;
+        white-space: pre-wrap;
+        position: relative;
+        z-index: 2;
+    }
+
+    /* BOTÃO */
+    #nextPage {
+        margin-top: 20px;
+        padding: 12px 28px;
+        font-size: 18px;
+        background: #6a2f8d;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    #nextPage:hover {
+        background: #531f73;
+    }
+
+    /* FOTOS APÓS O LIVRO */
+    #photos {
+        display: none;
+        margin-top: 60px;
+        display: flex;
+        gap: 30px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .frame {
+        width: 220px;
+        height: 260px;
+        background: white;
+        border: 8px solid #b488e8;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        opacity: 0;
+        transform: translateY(40px);
+        animation: drop 1s forwards;
+    }
+
+    .frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    @keyframes drop {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* DECLARAÇÃO */
+    #declaracao {
+        display: none;
+        margin-top: 40px;
+        max-width: 600px;
+        background: white;
+        border-radius: 12px;
+        padding: 25px;
+        font-size: 20px;
+        line-height: 1.6;
+        color: #6a2f8d;
+        text-align: center;
+        border: 4px solid #b488e8;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+
+</style>
+</head>
+<body>
+
+<div id="book-container">
+    <div class="cover" id="cover">A História de Guilherme e Ana</div>
+    <div id="book"><div id="text"></div></div>
+</div>
+
+<button id="nextPage" style="display:none;">Próxima Página</button>
+
+<!-- FOTOS -->
+<div id="photos"></div>
+
+<!-- DECLARAÇÃO -->
+<div id="declaracao"></div>
+
+<script>
+
+/* ---------------- TEXTO COMPLETO ---------------- */
+const pages = [
+`A História de Guilherme e Ana\n\nGuilherme e Ana se conheceram em maio de 2023, de um jeito simples, mas que mudaria tudo. Foi pelo Instagram que Ana o adicionou e enviou a primeira mensagem, simplesmente por ter um amigo em comum, o Taylor. Logo nas primeiras conversas, ela já dizia estar encantada, quase apaixonada, enquanto os dois passavam horas falando pelo WhatsApp, descobrindo afinidades e criando uma conexão inesperada.💜`,
+
+`Decidiram se encontrar pela primeira vez em 06 de junho de 2023, na Batalha da Aldeia. Cheios de vergonha e timidez, mas algo especial aconteceu. No meio das rimas, Guilherme criou coragem e abraçou Ana por trás. Assim ficaram até o fim da edição. Empolgados e cheios de expectativa. Mesmo assim, Ana pediu Guilherme em namoro três vezes… e ele recusou todas.😇`,
+
+`Uma semana depois, marcaram o segundo encontro, dessa vez no cinema do Shopping de Barueri. Ana, na pressa e na empolgação, acabou confundindo o local e os dois foram parar no Shopping Tamboré. Ao perceber o erro, caíram na risada, chamaram um Uber e partiram para o destino certo: o Parque Shopping Barueri. Lá, antes do filme, brincaram no parquinho infantil do shopping e jogaram Air Hockey — Guilherme saiu vencedor, claro.🙃`,
+
+`Percorreram algumas lojas para comprar besteirinhas para comer durante o filme, e escolheram assistir The Flash. O filme não era lá essas coisas, mas o encontro foi perfeito. Na hora da despedida, no ponto de ônibus, foram dar um beijo na bochecha… mas Guilherme desviou de propósito e deu o primeiro selinho do casal, no cantinho da boca de Ana.😅`,
+
+`Depois vieram vários encontros. O próximo marcante foi em 09 de julho, quando Ana dormiu pela primeira vez na casa de Guilherme. No clima, ele pediu Ana em namoro — mas ela recusou por não gostar de datas quebradas. No fim de semana seguinte, 15 de julho de 2023, ele pediu novamente (por que Ana o obrigou). E dessa vez, ela aceitou.💜`,
+
+`O tempo passou, e os encontros na casa de Guilherme se tornaram rotina e conforto. Quando completaram um ano de namoro, Ana preparou um presente especial: uma carta escrita à mão, fotos dos dois e um pacote cheio de guloseimas — um gesto simples, mas cheio de carinho.`,
+
+`Poucos dias antes de completarem um ano, no dia 10/07/2024, Guilherme decidiu preparar uma surpresa para Ana: comprar alianças para o casal. Todo confiante, ele achou que sabia a numeração do dedo de Ana, porque ela tinha um anel antigo guardado.`,
+
+`Pois bem…\n\n
+Ele comprou a aliança certinha pra ele…\n\n
+E para Ana? Bem… digamos que alguns números a mais.\n\n
+
+No dia da entrega, Ana colocou a aliança e…\n\n
+Ela simplesmente deslizou direto até o dedo anelar.\n\n
+
+Resultado?`,
+
+`Ana passou quase um ano inteiro usando a aliança no dedo errado, improvisando, tentando não perder, quase protagonizando fugas da aliança escorregadia — tudo isso enquanto Guilherme fingia que sabia exatamente o que estava fazendo na joalheria.
+Um caos romântico perfeito.`,
+
+`No dia 04/01/2025, aniversário de Ana, Guilherme decidiu levá-la para um passeio especial no Parque do Rizzio. Caminharam pelo parque, comeram pastel, e aproveitaram o dia juntos.\n\n
+
+Em um momento totalmente aleatório, Ana caminhava em direção ao banheiro e Guilherme ia acompanhando quando, de repente, um fotógrafo surgiu no caminho — literalmente parou os dois. Ele não fazia ideia de que era aniversário dela; estava apenas distribuindo uma foto de brinde para as pessoas.`,
+
+`Mas quando descobriu a data especial…\n\n
+Pronto: o casal ganhou três fotos de presente.\n\n
+
+Dentre elas, nasceu a foto mais icônica de Guilherme e Ana:\n\n
+Os dois sorrindo, apaixonados, mostrando as alianças — mesmo que a dela ainda insistisse em morar no dedo indicador.`,
+
+`Em novembro de 2024,foi quando Ana se mudou para a casa de Guilherme para ajudar na esfiharia que ele e o irmão estavam montando. Após três meses, precisaram fechar o negócio, mas continuaram morando juntos até agosto de 2025, quando Ana encontrou um emprego em Cabreúva e decidiu voltar para a casa do pai.😢`,
+
+`Esse foi o período mais difícil. A distância e os desgastes cresceram até terminarem. Ficaram três meses separados. A saudade veio. As conversas voltaram. Primeiro tímidas, depois profundas. Até que perceberam que o amor nunca tinha ido embora. Voltaram mais maduros, mais conscientes, mais apaixonados. Hoje, 01/12/2025, continuam escrevendo sua história. Uma história de escolhas, recomeços e amor verdadeiro.🙏💜🙏`
+];
+
+let pageIndex = -1;
+let charIndex = 0;
+let speed = 35; // velocidade da escrita
+const textBox = document.getElementById("text");
+
+/* ABRIR CAPA */
+setTimeout(() => {
+    document.getElementById("cover").style.transform = "rotateY(-180deg)";
+    document.getElementById("nextPage").style.display = "block";
+}, 800);
+
+/* DIGITAÇÃO */
+function typePage() {
+    const page = pages[pageIndex];
+    if (charIndex < page.length) {
+        textBox.textContent += page.charAt(charIndex);
+        charIndex++;
+        setTimeout(typePage, 50);
+    }
+}
+
+/* BOTÃO DA PRÓXIMA PÁGINA */
+nextPage.onclick = () => {
+    if (pageIndex < pages.length - 1) {
+        pageIndex++;
+        textBox.textContent = "";
+        charIndex = 0;
+        typePage();
+    } else {
+        closeBook();
+    }
+};
+
+
+
+/* FECHAR LIVRO AO FINAL */
+function closeBook() {
+    document.getElementById("book-container").style.display = "none";
+
+    // 🔥 OCULTAR O BOTÃO AO FECHAR O LIVRO
+    document.getElementById("nextPage").style.display = "none";
+
+    showPhotos();
+}
+
+/* MOSTRAR FOTOS */
+function showPhotos() {
+    const photos = document.getElementById("photos");
+    photos.style.display = "flex";
+
+    const imagens = [
+        "assets/img/foto1.png",
+        "assets/img/foto2.png",
+        "assets/img/foto5.jpeg",
+        "assets/img/foto4.png",
+        "assets/img/foto3.png"
+    ];
+
+    imagens.forEach((src, i) => {
+        setTimeout(() => {
+            const moldura = document.createElement("div");
+            moldura.className = "frame";
+            moldura.style.animationDelay = (i * 0.5) + "s";
+            moldura.innerHTML = `<img src="${src}">`;
+            photos.appendChild(moldura);
+        }, i * 500);
+    });
+
+    setTimeout(showDeclaration, 5000);
+}
+
+/* DECLARAÇÃO FINAL */
+function showDeclaration() {
+    const dec = document.getElementById("declaracao");
+    dec.style.display = "block";
+    dec.innerHTML = `💜 <strong>Minha declaração para você, Ana</strong> 💜<br><br>
+    Depois de tudo o que vivemos — os encontros, os tropeços, os risos,
+    as despedidas e os reencontros — eu descobri que a vida sempre dá um jeito
+    de trazer de volta aquilo que é verdadeiro.<br><br>
+    Você é minha melhor escolha, minha saudade boa, meu abraço favorito.<br>
+    Obrigado por cada capítulo dessa história, e por ainda querer escrever
+    o resto dela comigo.<br><br>
+    <strong>Eu te amo. 💜</strong>`;
+}
+
+</script>
+</body>
+</html>

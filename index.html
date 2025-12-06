@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guilherme & Ana — Mar de Memórias</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<script defer src="assets/js/qrcode.min.js"></script>
+<script defer src="assets/js/script.js"></script>
+</head>
+
+<body>
+
+<!-- TELA DE SENHA -->
+<div id="unlock-screen" class="overlay">
+  <div class="box">
+    <h1>💜 Bem-vinda, Ana</h1>
+    <p><em>"o começo dessa bela história de amor"</em></p>
+    <input id="dateInput" placeholder=>
+    <button id="enterBtn">Entrar</button>
+    <p class="hint">Digite a data de início do namoro.</p>
+  </div>
+</div>
+
+<!-- CONTEÚDO PRINCIPAL -->
+<div id="main" class="hidden">
+
+  <h2 class="title">Mini-Game do Amor 💜</h2>
+
+  <!-- TIMER -->
+  <div id="timer">Pontos: 0</div>
+
+  <!-- MINIGAME -->
+  <div id="minigame-container">
+    <canvas id="game" width="320" height="420"></canvas>
+  </div>
+
+  <!-- PRESENTE QUE APARECE DEPOIS DO MINIGAME -->
+  <div id="gift-box" class="gift-hidden">
+    <img src="assets/img/presente.png" id="gift-img" alt="Presente">
+    <p>Clique para abrir sua surpresa 💜</p>
+  </div>
+
+</div>
+
+</body>
+</html>
